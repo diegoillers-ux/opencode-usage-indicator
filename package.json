@@ -1,6 +1,6 @@
 {
   "name": "opencode-usage-indicator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cuotas de Codex y saldo de OpenRouter en la cabecera de OpenCode Desktop.",
   "repository": {
     "type": "git",
@@ -13,7 +13,7 @@
     ".": "./server.js",
     "./gui-experimental": "./dist/gui-experimental.cjs"
   },
-  "scripts": { "build": "vite build" },
+  "scripts": { "build:gui": "vite build" },
   "dependencies": { "@opencode/plugin": "2.4.5" },
   "devDependencies": {
     "solid-js": "^1.9.0",

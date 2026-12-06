@@ -13,7 +13,7 @@ Pasa el cursor sobre el indicador para ver cuándo se reinicia cada ventana y cu
 Probado con **OpenCode Desktop 2.4.5** en Linux. La interfaz usa la API experimental de plugins de Desktop; no añade un indicador a la terminal.
 
 ```sh
-opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.1.0'
+opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.1.1'
 ```
 
 Abre una sesión de Desktop y busca el indicador en la fila del título. En **Ajustes → Extensiones → Plugins** aparecerá con el identificador `local-usage-indicator`. El paquete incluye la interfaz compilada; no necesitas clonar el repositorio ni ejecutar Vite.
@@ -30,7 +30,7 @@ Si Desktop no encuentra `codex` en su `PATH`, localiza el ejecutable con `comman
 ```jsonc
 {
   "plugins": [{
-    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.1.0",
+    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.1.1",
     "options": { "codexPath": "/ruta/absoluta/a/codex" }
   }]
 }
@@ -44,7 +44,7 @@ Las consultas se realizan en el servidor. La cabecera recibe cifras, fechas y me
 git clone https://github.com/diegoillers-ux/opencode-usage-indicator.git
 cd opencode-usage-indicator
 npm ci --legacy-peer-deps
-npm run build
+npm run build:gui
 ```
 
 Para probar cambios, configura la ruta absoluta del clon como `package` en lugar de la referencia a GitHub. `gui.jsx` contiene la cabecera; `server.js` consulta los proveedores y mantiene la caché; `codex-local.js` se comunica con Codex CLI; `rpc.js` define los datos compartidos. Al cambiar la interfaz o el contrato RPC, compila de nuevo e incluye `dist/gui-experimental.cjs` en el commit para que las instalaciones desde GitHub reciban el cambio.

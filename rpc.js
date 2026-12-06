@@ -24,6 +24,11 @@ export const Usage = Rpc.define({
             properties: { ...status, short: windowSchema, week: windowSchema },
             additionalProperties: false,
           },
+          claude: {
+            type: "object",
+            properties: { ...status, plan: { type: "string" }, short: windowSchema, week: windowSchema },
+            additionalProperties: false,
+          },
           router: {
             type: "object",
             properties: {
@@ -34,7 +39,7 @@ export const Usage = Rpc.define({
             additionalProperties: false,
           },
         },
-        required: ["codex", "router"],
+        required: ["codex", "claude", "router"],
         additionalProperties: false,
       },
       errors: {},

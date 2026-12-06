@@ -1,12 +1,12 @@
 {
   "name": "opencode-usage-indicator",
-  "version": "0.1.1",
-  "description": "Cuotas de Codex y saldo de OpenRouter en la cabecera de OpenCode Desktop.",
+  "version": "0.2.0",
+  "description": "Cuotas de Codex y Claude, y saldo de OpenRouter, en la cabecera de OpenCode Desktop.",
   "repository": {
     "type": "git",
     "url": "https://github.com/diegoillers-ux/opencode-usage-indicator.git"
   },
-  "files": ["server.js", "codex-local.js", "rpc.js", "dist/gui-experimental.cjs"],
+  "files": ["server.js", "codex-local.js", "claude-local.js", "rpc.js", "dist/gui-experimental.cjs"],
   "private": true,
   "type": "module",
   "exports": {

@@ -1,6 +1,7 @@
 import { Plugin } from "@opencode/plugin"
 import { Usage } from "./rpc.js"
 import { readLocalLimits } from "./codex-local.js"
+import { readClaudeLogin } from "./claude-local.js"
 
 const fiveMinutes = 300_000
 
@@ -40,6 +41,35 @@ async function codexUsage(credential, executable) {
     if (window.limit_window_seconds === 604800) result.week = period
   }
   if (!result.short && !result.week) throw new Error("Ventanas desconocidas")
+  return result
+}
+
+function claudeWindow(window) {
+  if (!Number.isFinite(window?.utilization)) return
+  const period = { remaining: Math.min(100, Math.max(0, 100 - window.utilization)) }
+  const reset = Date.parse(window.resets_at)
+  if (Number.isFinite(reset)) period.reset = reset
+  return period
+}
+
+async function claudeUsage(credential) {
+  if (!credential) return { note: "Conecta Claude en OpenCode." }
+  const login = await readClaudeLogin()
+  if (!login.token) return { plan: login.plan, note: login.note }
+  let data
+  try {
+    data = await request("https://api.anthropic.com/api/oauth/usage", login.token,
+      { "anthropic-beta": "oauth-2025-04-20" })
+  } catch (error) {
+    if (error.status !== 401) throw error
+    return { plan: login.plan, note: "Claude rechazó la sesión. Abre Claude Code para renovarla." }
+  }
+  const result = { plan: login.plan }
+  const short = claudeWindow(data?.five_hour)
+  const week = claudeWindow(data?.seven_day)
+  if (short) result.short = short
+  if (week) result.week = week
+  if (!short && !week) throw new Error("Ventanas desconocidas")
   return result
 }
 
@@ -94,12 +124,17 @@ export default Plugin.define({
   id: "local-usage-indicator",
   async setup(ctx) {
     const codex = reader(ctx, "openai", credential => codexUsage(credential, ctx.options.codexPath ?? "codex"))
+    const claude = reader(ctx, "claude-agent", claudeUsage)
     const router = reader(ctx, "openrouter", routerUsage)
     const unavailable = () => ({ note: "No se pudo leer la conexión activa." })
     await ctx.rpc.register(Usage, {
       async get() {
-        const [a, b] = await Promise.all([codex().catch(unavailable), router().catch(unavailable)])
-        return { codex: a, router: b }
+        const [a, b, c] = await Promise.all([
+          codex().catch(unavailable),
+          claude().catch(unavailable),
+          router().catch(unavailable),
+        ])
+        return { codex: a, claude: b, router: c }
       },
     })
   },

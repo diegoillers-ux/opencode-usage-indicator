@@ -4,15 +4,33 @@ Indicador para **OpenCode Desktop** que muestra la cuota restante de ChatGPT / C
 
 Pasa el cursor sobre el indicador, o enfócalo con el teclado, para ver una tarjeta con el plan de cada cuenta, una barra por ventana, cuánto falta para el reinicio y cuándo se actualizó la lectura. Si falta espacio, cada proveedor se reduce a su logo y un punto de color. Un guion indica que no hay lectura; `0%` indica que se ha agotado la cuota. Un logo en ámbar señala un aviso, que se explica en la tarjeta.
 
-## Instalar desde GitHub
+## En la terminal
 
-Probado con **OpenCode Desktop 2.4.5** en Linux. La interfaz usa la API experimental de plugins de Desktop; no añade un indicador a la terminal.
+En la TUI de OpenCode, el plugin añade una sección **Cuotas** a la barra lateral de cada sesión, debajo de Context y MCP:
 
-```sh
-opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.2.0'
+```text
+▼ Cuotas
+◎ ChatGPT
+5 h    ████████░░  80%  1h20m
+Semana ██████░░░░  60%  5d18h
+✻ Claude · Pro
+5 h    █████████▏  91%  4h5m
+Semana ████▊░░░░░  48%  3d2h
+⌬ OpenRouter Saldo 12,50 $
+Actualizado 12:44
 ```
 
-Abre una sesión de Desktop y busca el indicador en la fila del título. En **Ajustes → Extensiones → Plugins** aparecerá con el identificador `local-usage-indicator`. El paquete incluye la interfaz compilada; no necesitas clonar el repositorio ni ejecutar Vite.
+Las barras y los porcentajes usan los colores de estado del tema, con los mismos umbrales que Desktop. Haz clic en el título para plegar la sección; plegada, muestra una línea de resumen (`▶ Cuotas  ◎ 60%  ✻ 48%  ⌬ 12,50 $`) y recuerda tu elección. La barra lateral aparece cuando la terminal tiene más de 120 columnas, o al mostrarla con **Show sidebar** en `ctrl+p`.
+
+## Instalar desde GitHub
+
+Probado con **OpenCode 2.4.5** (Desktop y terminal) en Linux. La cabecera de Desktop usa la API experimental de plugins de Desktop; la barra lateral de la terminal usa la API de plugins de la TUI.
+
+```sh
+opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.3.0'
+```
+
+Abre una sesión de Desktop y busca el indicador en la fila del título, o una sesión en la terminal y busca **Cuotas** en la barra lateral. En **Ajustes → Extensiones → Plugins** aparecerá con el identificador `local-usage-indicator`. El paquete incluye la interfaz compilada; no necesitas clonar el repositorio ni ejecutar Vite.
 
 Para seguir el desarrollo, puedes instalar `github:diegoillers-ux/opencode-usage-indicator#main` **en lugar de** la versión etiquetada. Para desinstalarlo, ejecuta `opencode plugin remove` seguido de la misma referencia que instalaste. Si ya lo tenías como plugin local, usa una sola entrada en `opencode.jsonc`.
 
@@ -27,7 +45,7 @@ Si Desktop no encuentra `codex` en su `PATH`, localiza el ejecutable con `comman
 ```jsonc
 {
   "plugins": [{
-    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.2.0",
+    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.3.0",
     "options": { "codexPath": "/ruta/absoluta/a/codex" }
   }]
 }
@@ -44,7 +62,9 @@ npm ci --legacy-peer-deps
 npm run build:gui
 ```
 
-Para probar cambios, configura la ruta absoluta del clon como `package` en lugar de la referencia a GitHub. `gui.jsx` contiene la cabecera y la tarjeta; `styles.css` y `icons/` su aspecto; `server.js` consulta los proveedores y mantiene la caché; `codex-local.js` se comunica con Codex CLI; `claude-local.js` lee la sesión de Claude Code; `rpc.js` define los datos compartidos. Al cambiar la interfaz, los estilos, los iconos o el contrato RPC, compila de nuevo e incluye `dist/gui-experimental.cjs` en el commit para que las instalaciones desde GitHub reciban el cambio.
+Para probar cambios, configura la ruta absoluta del clon como `package` en lugar de la referencia a GitHub. `gui.jsx` contiene la cabecera y la tarjeta de Desktop; `tui.jsx`, la sección de la barra lateral de la terminal; `format.js`, el formato que comparten; `styles.css` y `icons/` su aspecto; `server.js` consulta los proveedores y mantiene la caché; `codex-local.js` se comunica con Codex CLI; `claude-local.js` lee la sesión de Claude Code; `rpc.js` define los datos compartidos. Al cambiar la interfaz, los estilos, los iconos o el contrato RPC, compila de nuevo e incluye `dist/gui-experimental.cjs` en el commit para que las instalaciones desde GitHub reciban el cambio.
+
+La terminal carga `tui.jsx` directamente, sin compilar. Si cambias los `exports` de `package.json` en un clon local, reinicia el servicio con `opencode service restart` para que los detecte; para probar sin reiniciarlo, abre la terminal con `opencode --standalone`.
 
 Para comprobar la instalación sin abrir la interfaz:
 

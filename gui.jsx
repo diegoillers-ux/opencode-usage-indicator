@@ -1,44 +1,11 @@
 import { Plugin, Slot, Style } from "@opencode/plugin/gui"
 import { For, Show, createEffect, createSignal, onCleanup } from "solid-js"
 import { Usage } from "./rpc.js"
+import { date, lowest, pct, routerAmount, routerLabel, time, tone, until } from "./format.js"
 import css from "./styles.css?inline"
 import openai from "./icons/openai.svg?raw"
 import claude from "./icons/claude.svg?raw"
 import openrouter from "./icons/openrouter.svg?raw"
-
-const percent = new Intl.NumberFormat("es", { maximumFractionDigits: 0 })
-const money = new Intl.NumberFormat("es", { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" })
-const date = new Intl.DateTimeFormat("es", { dateStyle: "short", timeStyle: "short" })
-const time = new Intl.DateTimeFormat("es", { timeStyle: "short" })
-
-function tone(remaining) {
-  if (remaining == null) return "none"
-  if (remaining < 20) return "danger"
-  if (remaining < 50) return "warning"
-  return "success"
-}
-
-function lowest(usage) {
-  const values = [usage?.short?.remaining, usage?.week?.remaining].filter(value => value != null)
-  return values.length ? Math.min(...values) : undefined
-}
-
-function pct(value) {
-  return value == null ? "—" : `${percent.format(value)}%`
-}
-
-function until(target, now) {
-  const minutes = Math.max(0, Math.round((target - now) / 60_000))
-  if (minutes < 60) return `${minutes} min`
-  const hours = Math.floor(minutes / 60)
-  if (hours < 24) return `${hours} h ${minutes % 60} min`
-  return `${Math.floor(hours / 24)} d ${hours % 24} h`
-}
-
-function routerAmount(router) {
-  if (router?.balance != null) return money.format(router.balance)
-  if (router?.allowance != null) return money.format(router.allowance)
-}
 
 function Bar(props) {
   const width = () => `${Math.min(100, Math.max(0, props.value ?? 0))}%`
@@ -124,7 +91,7 @@ function RouterSection(props) {
         <span>OpenRouter</span>
       </div>
       <div class="oui-row">
-        <span class="oui-label">{props.usage?.balance == null && props.usage?.allowance != null ? "Cupo" : "Saldo"}</span>
+        <span class="oui-label">{routerLabel(props.usage)}</span>
         <span class="oui-amount">{routerAmount(props.usage) ?? "—"}</span>
       </div>
       <Status usage={props.usage} />

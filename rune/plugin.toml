@@ -1,0 +1,9 @@
+#:schema https://raw.githubusercontent.com/anomalyco/opencode-rune/dev/plugins/plugin.schema.json
+id = "opencode-usage-indicator"
+name = "OpenCode Usage Indicator"
+version = "0.4.0"
+contract = "1.15"
+description = "Cuotas de Codex y Claude, y saldo de OpenRouter, en la cabecera de cada sesión."
+authors = ["diegoillers-ux"]
+homepage = "https://github.com/diegoillers-ux/opencode-usage-indicator"
+license = "MIT"

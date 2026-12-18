@@ -1,12 +1,10 @@
 # OpenCode Usage Indicator
 
-Indicador para **OpenCode Desktop** que muestra la cuota restante de ChatGPT / Codex y de Claude, y el saldo prepago de OpenRouter, en la cabecera de cada sesión. Cada proveedor aparece con su logo, dos barras finas (arriba la ventana de 5 horas y abajo la semanal) y el porcentaje restante de la ventana más ajustada. OpenRouter muestra su saldo en USD. Los colores siguen el tema: verde por encima del 50 %, ámbar entre el 20 y el 50 % y rojo por debajo del 20 %.
+Indicador para **OpenCode** que muestra la cuota restante de ChatGPT / Codex y de Claude, y el saldo prepago de OpenRouter, tanto en la cabecera de **OpenCode Desktop 2.6+ (Rune)** como en la barra lateral de la **terminal**.
 
-Pasa el cursor sobre el indicador, o enfócalo con el teclado, para ver una tarjeta con el plan de cada cuenta, una barra por ventana, cuánto falta para el reinicio y cuándo se actualizó la lectura. Si falta espacio, cada proveedor se reduce a su logo y un punto de color. Un guion indica que no hay lectura; `0%` indica que se ha agotado la cuota. Un logo en ámbar señala un aviso, que se explica en la tarjeta.
+En la cabecera aparecen los logos de cada proveedor con el porcentaje restante de la ventana más ajustada (5 horas o semanal) y el saldo de OpenRouter. Los colores siguen el tema: verde por encima del 50 %, ámbar entre el 20 y el 50 % y rojo por debajo del 20 %. Al pasar el cursor (o enfocar con el teclado) se abre una tarjeta con el plan de cada cuenta, una barra por ventana, cuánto falta para el reinicio y cuándo se actualizó la lectura. Si el título necesita espacio, el slot pide la forma compacta y quedan solo los logos coloreados. Un logo en ámbar señala un aviso, explicado en la tarjeta; un guion indica que no hay lectura y `0 %` que la cuota se agotó.
 
-## En la terminal
-
-En la TUI de OpenCode, el plugin añade una sección **Cuotas** a la barra lateral de cada sesión, debajo de Context y MCP:
+En la terminal, el plugin añade una sección **Cuotas** a la barra lateral de cada sesión:
 
 ```text
 ▼ Cuotas
@@ -20,19 +18,19 @@ Semana ████▊░░░░░  48%  3d2h
 Actualizado 12:44
 ```
 
-Las barras y los porcentajes usan los colores de estado del tema, con los mismos umbrales que Desktop. Haz clic en el título para plegar la sección; plegada, muestra una línea de resumen (`▶ Cuotas  ◎ 60%  ✻ 48%  ⌬ 12,50 $`) y recuerda tu elección. La barra lateral aparece cuando la terminal tiene más de 120 columnas, o al mostrarla con **Show sidebar** en `ctrl+p`.
+Haz clic en el título de la sección para plegarla; plegada muestra una línea de resumen (`▶ Cuotas  ◎ 60%  ✻ 48%  ⌬ 12,50 $`) y recuerda tu elección. La barra lateral aparece cuando la terminal tiene más de 120 columnas, o al mostrarla con **Show sidebar** en `ctrl+p`.
 
 ## Instalar desde GitHub
 
-Probado con **OpenCode 2.4.5** (Desktop y terminal) en Linux. La cabecera de Desktop usa la API experimental de plugins de Desktop; la barra lateral de la terminal usa la API de plugins de la TUI.
+Probado en Linux con **OpenCode Desktop 2.6.4 (Rune)** y la terminal 2.6.4. El paquete incluye el código fuente del plugin Psychoscript (`rune/`); no necesitas clonar el repositorio ni compilar nada.
 
 ```sh
-opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.3.0'
+opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.4.0'
 ```
 
-Abre una sesión de Desktop y busca el indicador en la fila del título, o una sesión en la terminal y busca **Cuotas** en la barra lateral. En **Ajustes → Extensiones → Plugins** aparecerá con el identificador `local-usage-indicator`. El paquete incluye la interfaz compilada; no necesitas clonar el repositorio ni ejecutar Vite.
+Reinicia OpenCode Desktop si ya estaba abierto y abre una sesión: el indicador aparece al final de la cabecera, antes de los datos de uso. En **Ajustes → Extensiones → Plugins** aparecerá como `opencode-usage-indicator` (el servidor lo lista como `local-usage-indicator`). Para seguirlo en desarrollo, instala `github:diegoillers-ux/opencode-usage-indicator#main` **en lugar de** la versión etiquetada. Para desinstalarlo, ejecuta `opencode plugin remove` seguido de la misma referencia que instalaste.
 
-Para seguir el desarrollo, puedes instalar `github:diegoillers-ux/opencode-usage-indicator#main` **en lugar de** la versión etiquetada. Para desinstalarlo, ejecuta `opencode plugin remove` seguido de la misma referencia que instalaste. Si ya lo tenías como plugin local, usa una sola entrada en `opencode.jsonc`.
+**Compatibilidad.** OpenCode Desktop 2.5.1+ cambió Electron por Rune y dejó de cargar las interfaces `.cjs`. Esta versión publica la cabecera como plugin Psychoscript (`rune/plugin.toml`) y ya no funciona en Electron: si sigues en **OpenCode Desktop 2.4.5**, instala `github:diegoillers-ux/opencode-usage-indicator#v0.3.1`, que conserva la cabecera anterior y la barra lateral de la terminal. El servidor y la terminal usan las mismas lecturas en ambas versiones.
 
 ## Conectar los proveedores
 
@@ -45,13 +43,13 @@ Si Desktop no encuentra `codex` en su `PATH`, localiza el ejecutable con `comman
 ```jsonc
 {
   "plugins": [{
-    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.3.0",
+    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.4.0",
     "options": { "codexPath": "/ruta/absoluta/a/codex" }
   }]
 }
 ```
 
-Las consultas se realizan en el servidor. La cabecera recibe cifras, fechas y mensajes de estado, nunca claves ni tokens. Comprueba los datos cada minuto mientras esté visible; el servidor reutiliza las lecturas correctas durante cinco minutos. Si falla un proveedor, los demás siguen funcionando. Un aviso junto al indicador explica el fallo al pasar el cursor.
+Las consultas se realizan en el servidor. La interfaz recibe cifras, fechas y mensajes de estado, nunca claves ni tokens. Comprueba los datos cada minuto; el servidor reutiliza las lecturas correctas durante cinco minutos (dos minutos tras un error 429). Si falla un proveedor, los demás siguen funcionando: la cabecera muestra su logo en ámbar y la tarjeta explica el aviso, y la terminal muestra el mensaje bajo el proveedor.
 
 ## Desarrollo local
 
@@ -59,14 +57,17 @@ Las consultas se realizan en el servidor. La cabecera recibe cifras, fechas y me
 git clone https://github.com/diegoillers-ux/opencode-usage-indicator.git
 cd opencode-usage-indicator
 npm ci --legacy-peer-deps
-npm run build:gui
 ```
 
-Para probar cambios, configura la ruta absoluta del clon como `package` en lugar de la referencia a GitHub. `gui.jsx` contiene la cabecera y la tarjeta de Desktop; `tui.jsx`, la sección de la barra lateral de la terminal; `format.js`, el formato que comparten; `styles.css` y `icons/` su aspecto; `server.js` consulta los proveedores y mantiene la caché; `codex-local.js` se comunica con Codex CLI; `claude-local.js` lee la sesión de Claude Code; `rpc.js` define los datos compartidos. Al cambiar la interfaz, los estilos, los iconos o el contrato RPC, compila de nuevo e incluye `dist/gui-experimental.cjs` en el commit para que las instalaciones desde GitHub reciban el cambio.
+`rune/` es un plugin Psychoscript: se carga tal cual, sin compilación, y solo usa CommonJS y los módulos del host (`@opencode/plugin`, `@opencode/ui`). No hay `Intl` en ese motor; los números y fechas se formatean con el servicio `I18n`. `rune/init.js` registra el slot `session.header`, consulta el RPC y mantiene el estado; `rune/format.js` comparte formato y umbrales; `rune/icons/` contiene los logos; `rune/plugin.toml` es el manifiesto. El servidor está en `server.js` (con `codex-local.js` y `claude-local.js`), el contrato en `rpc.js`, la barra lateral de la terminal en `tui.jsx` con `format.js`, y `package.json` exporta `./gui-experimental` como `./rune/plugin.toml`, `./tui` como `./tui.jsx` y `.` como `./server.js`.
 
-La terminal carga `tui.jsx` directamente, sin compilar. Si cambias los `exports` de `package.json` en un clon local, reinicia el servicio con `opencode service restart` para que los detecte; para probar sin reiniciarlo, abre la terminal con `opencode --standalone`.
+Para probar cambios, configura la ruta absoluta del clon como `package` en lugar de la referencia a GitHub y reinicia el servicio (`opencode service restart`) y Desktop si cambias el manifiesto o los `exports`. Un servicio nuevo debe reportar `features.gui: true`:
 
-Para comprobar la instalación sin abrir la interfaz:
+```sh
+opencode api get '/api/plugin/gui?id=local-usage-indicator'
+```
+
+El servidor y la terminal se recargan al guardar; si cambias los `exports` de `package.json`, reinicia el servicio. Para comprobar las lecturas sin abrir la interfaz:
 
 ```sh
 opencode plugin list

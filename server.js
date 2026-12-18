@@ -55,16 +55,17 @@ function claudeWindow(window) {
 async function claudeUsage(credential) {
   if (!credential) return { note: "Conecta Claude en OpenCode." }
   const login = await readClaudeLogin()
-  if (!login.token) return { plan: login.plan, note: login.note }
+  const plan = typeof login.plan === "string" ? { plan: login.plan } : {}
+  if (!login.token) return { ...plan, note: login.note }
   let data
   try {
     data = await request("https://api.anthropic.com/api/oauth/usage", login.token,
       { "anthropic-beta": "oauth-2025-04-20" })
   } catch (error) {
     if (error.status !== 401) throw error
-    return { plan: login.plan, note: "Claude rechazó la sesión. Abre Claude Code para renovarla." }
+    return { ...plan, note: "Claude rechazó la sesión. Abre Claude Code para renovarla." }
   }
-  const result = { plan: login.plan }
+  const result = { ...plan }
   const short = claudeWindow(data?.five_hour)
   const week = claudeWindow(data?.seven_day)
   if (short) result.short = short

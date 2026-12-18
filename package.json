@@ -1,6 +1,6 @@
 {
   "name": "opencode-usage-indicator",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Cuotas de Codex y Claude, y saldo de OpenRouter, en OpenCode Desktop y en la terminal.",
   "repository": {
     "type": "git",

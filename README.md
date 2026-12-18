@@ -25,7 +25,7 @@ Haz clic en el título de la sección para plegarla; plegada muestra una línea 
 Probado en Linux con **OpenCode Desktop 2.6.4 (Rune)** y la terminal 2.6.4. El paquete incluye el código fuente del plugin Psychoscript (`rune/`); no necesitas clonar el repositorio ni compilar nada.
 
 ```sh
-opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.4.0'
+opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.4.1'
 ```
 
 Reinicia OpenCode Desktop si ya estaba abierto y abre una sesión: el indicador aparece al final de la cabecera, antes de los datos de uso. En **Ajustes → Extensiones → Plugins** aparecerá como `opencode-usage-indicator` (el servidor lo lista como `local-usage-indicator`). Para seguirlo en desarrollo, instala `github:diegoillers-ux/opencode-usage-indicator#main` **en lugar de** la versión etiquetada. Para desinstalarlo, ejecuta `opencode plugin remove` seguido de la misma referencia que instalaste.
@@ -43,7 +43,7 @@ Si Desktop no encuentra `codex` en su `PATH`, localiza el ejecutable con `comman
 ```jsonc
 {
   "plugins": [{
-    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.4.0",
+    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.4.1",
     "options": { "codexPath": "/ruta/absoluta/a/codex" }
   }]
 }

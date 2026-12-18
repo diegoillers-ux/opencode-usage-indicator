@@ -128,7 +128,7 @@ function trigger(state, compact, i18n) {
   return ui.row({
     gap: 8,
     align: "center",
-    cursor: "help",
+    cursor: "pointer",
     label: "Cuotas de Codex y Claude, y saldo de OpenRouter",
   }, groups)
 }

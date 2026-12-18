@@ -90,7 +90,7 @@ function routerCard(router, now, i18n) {
   return ui.col({ key: "router", gap: 4 }, rows)
 }
 
-function trigger(state, compact, i18n) {
+function trigger(state, compact, i18n, onHover) {
   const usage = state.usage
   const groups = []
   for (const provider of PROVIDERS) {
@@ -126,6 +126,8 @@ function trigger(state, compact, i18n) {
     ]))
   }
   return ui.row({
+    key: "usage-trigger",
+    onHover,
     gap: 8,
     align: "center",
     cursor: "pointer",
@@ -155,9 +157,9 @@ function details(state, now, i18n) {
   return ui.col({ gap: 10, w: 320 }, rows)
 }
 
-function header(state, compact, i18n) {
-  return ui.tooltip({ side: "bottom", align: "end", gap: 8 }, [
-    trigger(state, compact, i18n),
+function header(state, compact, i18n, open, onHover) {
+  return ui.tooltip({ key: "usage-details", open, side: "bottom", align: "end", gap: 8 }, [
+    trigger(state, compact, i18n, onHover),
     details(state, Date.now(), i18n),
   ])
 }
@@ -166,6 +168,7 @@ module.exports = plugin.defineWindow((ctx) => {
   const Server = ctx.GetService("Server")
   const I18n = ctx.GetService("I18n")
   const changed = ctx.CreateSignal()
+  let hoveredSession
   let state = { loading: true, offline: false, usage: undefined }
   let disposed = false
   let running = false
@@ -218,11 +221,21 @@ module.exports = plugin.defineWindow((ctx) => {
     id: "usage",
     at: "session.header",
     render(view, props) {
-      if (props.active === false) return null
+      const session = props.sessionId ?? "current"
+      if (props.active === false) {
+        if (hoveredSession === session) hoveredSession = undefined
+        return null
+      }
       const compact = props.compact === true ? "compact" : "full"
-      return view.Memo("usage-header", `${changed.Version()}:${compact}`, () =>
-        header(state, props.compact === true, I18n),
-      )
+      const open = hoveredSession === session
+      return view.Memo("usage-header", `${changed.Version()}:${session}:${compact}:${open}`, () => {
+        const onHover = view.Handler((event) => {
+          if (disposed || !event.entered && hoveredSession !== session) return
+          hoveredSession = event.entered ? session : undefined
+          changed.Fire()
+        })
+        return header(state, props.compact === true, I18n, open, onHover)
+      })
     },
   })
 })

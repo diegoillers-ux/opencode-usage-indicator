@@ -25,12 +25,14 @@ Haz clic en el título de la sección para plegarla; plegada muestra una línea 
 Probado en Linux con **OpenCode Desktop 2.6.4 (Rune)** y la terminal 2.6.4. El paquete incluye el código fuente del plugin Psychoscript (`rune/`); no necesitas clonar el repositorio ni compilar nada.
 
 ```sh
-opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.4.1'
+opencode plugin add 'github:diegoillers-ux/opencode-usage-indicator#v0.4.2'
 ```
 
 Reinicia OpenCode Desktop si ya estaba abierto y abre una sesión: el indicador aparece al final de la cabecera, antes de los datos de uso. En **Ajustes → Extensiones → Plugins** aparecerá como `opencode-usage-indicator` (el servidor lo lista como `local-usage-indicator`). Para seguirlo en desarrollo, instala `github:diegoillers-ux/opencode-usage-indicator#main` **en lugar de** la versión etiquetada. Para desinstalarlo, ejecuta `opencode plugin remove` seguido de la misma referencia que instalaste.
 
 **Compatibilidad.** OpenCode Desktop 2.5.1+ cambió Electron por Rune y dejó de cargar las interfaces `.cjs`. Esta versión publica la cabecera como plugin Psychoscript (`rune/plugin.toml`) y ya no funciona en Electron: si sigues en **OpenCode Desktop 2.4.5**, instala `github:diegoillers-ux/opencode-usage-indicator#v0.3.1`, que conserva la cabecera anterior y la barra lateral de la terminal. El servidor y la terminal usan las mismas lecturas en ambas versiones.
+
+Al activar o actualizar el plugin, Desktop puede pedirte que apruebes el permiso `server-rpc`. La cabecera lo usa para consultar las cuotas y el saldo en el servidor de OpenCode.
 
 ## Conectar los proveedores
 
@@ -43,7 +45,7 @@ Si Desktop no encuentra `codex` en su `PATH`, localiza el ejecutable con `comman
 ```jsonc
 {
   "plugins": [{
-    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.4.1",
+    "package": "github:diegoillers-ux/opencode-usage-indicator#v0.4.2",
     "options": { "codexPath": "/ruta/absoluta/a/codex" }
   }]
 }

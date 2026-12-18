@@ -1,8 +1,9 @@
 #:schema https://raw.githubusercontent.com/anomalyco/opencode-rune/dev/plugins/plugin.schema.json
 id = "opencode-usage-indicator"
 name = "OpenCode Usage Indicator"
-version = "0.4.1"
+version = "0.4.2"
 contract = "1.15"
+capabilities = ["server-rpc"]
 description = "Cuotas de Codex y Claude, y saldo de OpenRouter, en la cabecera de cada sesión."
 authors = ["diegoillers-ux"]
 homepage = "https://github.com/diegoillers-ux/opencode-usage-indicator"
